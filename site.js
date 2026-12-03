@@ -1,6 +1,6 @@
 (() => {
   // Set a verified business email or a WhatsApp number with country code (digits only).
-  const contact = { email: "", whatsapp: "" };
+  const contact = { email: "Hygentradingempire@gmail.com", whatsapp: "2347015337619" };
   const find = (id) => document.getElementById(id);
   const menu = document.querySelector(".menu-toggle");
   const navigation = find("navigation");
