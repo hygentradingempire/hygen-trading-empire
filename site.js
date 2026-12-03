@@ -19,6 +19,8 @@
     window.Tawk_LoadStart = new Date();
     const chat = document.createElement("script");
     chat.src = liveChatEmbed;
+    chat.crossOrigin = "anonymous";
+    chat.charset = "UTF-8";
     chat.async = true;
     document.head.append(chat);
   }
