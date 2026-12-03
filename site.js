@@ -12,6 +12,17 @@
     }
   }
 
+  // Insert the public embed URL from the company's Tawk.to Chat Widget settings.
+  const liveChatEmbed = "https://embed.tawk.to/6b1161b762dd633cbc31c4b5/1k8tubdjg";
+  if (/^https:\/\/embed\.tawk\.to\/[a-f0-9]{24}\/[a-zA-Z0-9]+$/.test(liveChatEmbed)) {
+    window.Tawk_API = window.Tawk_API || {};
+    window.Tawk_LoadStart = new Date();
+    const chat = document.createElement("script");
+    chat.src = liveChatEmbed;
+    chat.async = true;
+    document.head.append(chat);
+  }
+
   // Set a verified business email or a WhatsApp number with country code (digits only).
   const contact = { email: "Hygentradingempire@gmail.com", whatsapp: "2347015337619" };
   const find = (id) => document.getElementById(id);
