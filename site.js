@@ -81,15 +81,13 @@
   const question = find("message");
   const draft = find("draft");
   const draftText = find("draft-text");
-  const send = find("send");
+  const sendEmail = find("send-email");
+  const sendWhatsApp = find("send-whatsapp");
   const status = find("status");
   const hasEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email);
   const hasWhatsApp = /^[1-9]\d{6,14}$/.test(contact.whatsapp);
 
   find("contact-form").hidden = false;
-  if (hasEmail || hasWhatsApp) {
-    find("contact-hint").textContent = "Prepare an inquiry and send it when you’re ready.";
-  }
 
   const resetDraft = () => {
     draft.hidden = true;
@@ -125,14 +123,15 @@
     ].filter(Boolean).join("\n\n");
     draftText.value = message;
 
-    if (hasWhatsApp) {
-      send.href = "https://wa.me/" + contact.whatsapp + "?text=" + encodeURIComponent(message);
-      send.textContent = "Open WhatsApp";
-    } else if (hasEmail) {
-      send.href = "mailto:" + contact.email + "?subject=" + encodeURIComponent("Hygen inquiry: " + topic.value) + "&body=" + encodeURIComponent(message);
-      send.textContent = "Open email";
+    if (hasEmail) {
+      sendEmail.href = "mailto:" + contact.email + "?subject=" + encodeURIComponent("Hygen inquiry: " + topic.value)
+        + "&body=" + encodeURIComponent(message.replace(/\r?\n/g, "\r\n"));
     }
-    send.hidden = !(hasWhatsApp || hasEmail);
+    if (hasWhatsApp) {
+      sendWhatsApp.href = "https://wa.me/" + contact.whatsapp + "?text=" + encodeURIComponent(message);
+    }
+    sendEmail.hidden = !hasEmail;
+    sendWhatsApp.hidden = !hasWhatsApp;
     draft.hidden = false;
     draftText.focus();
     status.textContent = "Your message is ready.";

@@ -9,7 +9,7 @@
 <title>Contact | Hygen Trading Empire</title>
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
 <link rel="stylesheet" href="styles.css?v=pages-20261203">
-<script src="site.js?v=pages-20261203" defer></script>
+<script src="site.js?v=email-20261203" defer></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -50,7 +50,7 @@
       </div>
       <div class="contact-panel">
         <h3>Prepare your inquiry</h3>
-        <p id="contact-hint">Create a message you can copy and share.</p>
+        <p id="contact-hint">Write your inquiry below, then open it in your email app and press Send. You can also share it on WhatsApp.</p>
         <div id="contact-form" hidden>
           <form id="inquiry" aria-describedby="contact-hint">
             <label for="inquiry-name">Your name</label>
@@ -64,11 +64,15 @@
           <div id="draft" hidden>
             <label for="draft-text">Your message</label>
             <textarea id="draft-text" readonly rows="5"></textarea>
-            <div class="draft-actions"><button class="button secondary" id="copy" type="button">Copy message</button><a class="button secondary" id="send" hidden>Send message</a></div>
+            <div class="draft-actions">
+              <a class="button primary" id="send-email" hidden>Open email draft</a>
+              <a class="button secondary" id="send-whatsapp" hidden>Open WhatsApp</a>
+              <button class="button secondary" id="copy" type="button">Copy message</button>
+            </div>
           </div>
           <p id="status" role="status"></p>
         </div>
-        <noscript><p>Enable JavaScript to prepare an inquiry.</p></noscript>
+        <noscript><p>You can still email us using the address above.</p></noscript>
       </div>
     </div>
   
