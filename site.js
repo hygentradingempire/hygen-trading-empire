@@ -1,4 +1,17 @@
 (() => {
+  if (document.body.hasAttribute("data-home")) {
+    const oldPages = new Map(Object.entries({
+      "#academy": "academy.html", "#mentorship": "mentorship.html",
+      "#investors": "investors.html", "#trading": "trading.html",
+      "#about": "about.html", "#enquire": "contact.html",
+    }));
+    const destination = oldPages.get(location.hash);
+    if (destination) {
+      location.replace(destination);
+      return;
+    }
+  }
+
   // Set a verified business email or a WhatsApp number with country code (digits only).
   const contact = { email: "Hygentradingempire@gmail.com", whatsapp: "2347015337619" };
   const find = (id) => document.getElementById(id);
@@ -14,11 +27,6 @@
   navigation.addEventListener("click", (event) => {
     const link = event.target.closest("a");
     if (!link || !navigation.hasAttribute("data-open")) return;
-    const section = document.getElementById(link.hash.slice(1));
-    if (section) {
-      section.setAttribute("tabindex", "-1");
-      section.focus({ preventScroll: true });
-    }
     setMenu(false);
   });
   document.addEventListener("keydown", (event) => {
@@ -28,7 +36,46 @@
     }
   });
 
+  const promo = find("company-promo");
+  if (promo) {
+    const loadVideo = find("load-promo");
+    const download = find("download-promo");
+    const message = find("promo-status");
+    const partCount = 72;
+    loadVideo.hidden = false;
+    loadVideo.addEventListener("click", async () => {
+      loadVideo.disabled = true;
+      message.textContent = "Loading the company video…";
+      try {
+        const parts = [];
+        for (let first = 0; first < partCount; first += 12) {
+          const batch = await Promise.all(Array.from({ length: Math.min(12, partCount - first) }, async (_, offset) => {
+            const part = String(first + offset).padStart(2, "0");
+            const response = await fetch("assets/promo/part-" + part + ".bin");
+            if (!response.ok) throw new Error("Video unavailable");
+            return response.arrayBuffer();
+          }));
+          parts.push(...batch);
+        }
+        const source = URL.createObjectURL(new Blob(parts, { type: "video/mp4" }));
+        promo.src = source;
+        promo.controls = true;
+        download.href = source;
+        download.hidden = false;
+        loadVideo.hidden = true;
+        message.textContent = "";
+        promo.focus();
+        try { await promo.play(); }
+        catch { message.textContent = "Video ready. Tap play on the player to start."; }
+      } catch {
+        message.textContent = "Couldn’t load the video. Please try again.";
+        loadVideo.disabled = false;
+      }
+    });
+  }
+
   const form = find("inquiry");
+  if (!form) return;
   const topic = find("topic");
   const name = find("inquiry-name");
   const question = find("message");
@@ -50,13 +97,14 @@
     status.textContent = "";
   };
 
-  for (const link of document.querySelectorAll("[data-topic]")) {
-    link.addEventListener("click", () => {
-      topic.value = link.dataset.topic;
-      resetDraft();
-      name.focus({ preventScroll: true });
-    });
-  }
+  const topics = new Map(Object.entries({
+    classes: "Trading classes",
+    mentorship: "Trading mentorship",
+    "managed-accounts": "Managed accounts",
+  }));
+  const selectedTopic = topics.get(new URLSearchParams(location.search).get("topic"));
+  if (selectedTopic) topic.value = selectedTopic;
+
   form.addEventListener("input", () => {
     name.setCustomValidity("");
     resetDraft();
