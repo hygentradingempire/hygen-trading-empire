@@ -13,7 +13,7 @@
   }
 
   // Insert the public embed URL from the company's Tawk.to Chat Widget settings.
-  const liveChatEmbed = "https://embed.tawk.to/6b1161b762dd633cbc31c4b5/1k8tubdjg";
+  const liveChatEmbed = "https://embed.tawk.to/6b119b9c6006d23cf843b2ea/1k8ucfn5v";
   if (/^https:\/\/embed\.tawk\.to\/[a-f0-9]{24}\/[a-zA-Z0-9]+$/.test(liveChatEmbed)) {
     window.Tawk_API = window.Tawk_API || {};
     window.Tawk_LoadStart = new Date();
