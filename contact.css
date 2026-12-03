@@ -1,0 +1,131 @@
+/* The Contact page has its own layout; the shared navigation stays intact. */
+.contact-page {
+  --contact-rule: #ded5c7;
+  --contact-serif: Georgia, "Times New Roman", serif;
+  background: #faf8f3;
+}
+.contact-page .wrap {
+  max-width: 1050px;
+}
+.contact-intro {
+  background: var(--navy-mid);
+  color: var(--white);
+  border-bottom: 3px solid var(--gold-deep);
+  padding-block: clamp(36px, 5vw, 70px);
+}
+.contact-kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .3rem .6rem;
+  color: var(--gold);
+  font-size: .71rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.contact-kicker::before {
+  content: "";
+  width: 25px;
+  height: 1px;
+  background: currentColor;
+  margin-right: .25rem;
+}
+.contact-page :is(h1, h2) {
+  font-family: var(--contact-serif);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: 1.08;
+}
+.contact-page h1 {
+  margin-block: 15px 13px;
+  font-size: clamp(2.45rem, 6vw, 4.9rem);
+}
+.contact-intro .wrap > :last-child {
+  color: #e0e7ef;
+  max-width: 41ch;
+}
+.contact-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
+  align-items: start;
+  gap: clamp(30px, 5vw, 70px);
+  padding-block: clamp(32px, 5.5vw, 72px);
+}
+.contact-page h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+}
+.contact-directory {
+  list-style: none;
+  margin: 15px 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--contact-rule);
+}
+.contact-directory a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--contact-rule);
+  padding: 9px 12px;
+  min-height: 54px;
+  overflow-wrap: anywhere;
+}
+.contact-directory strong {
+  display: block;
+  font-size: .81rem;
+}
+.contact-directory a span span {
+  color: var(--muted);
+  font-size: .89rem;
+}
+.contact-directory .contact-email a {
+  background: #f4ede0;
+  border-top-color: #b38b45;
+}
+.contact-directory a:hover {
+  background: #efe6d5;
+}
+.contact-directory a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.contact-directory .icon {
+  width: 16px;
+  height: 16px;
+  color: #795718;
+}
+.contact-page .contact-panel {
+  border: 1px solid var(--contact-rule);
+  border-top: 3px solid #b38b45;
+  border-radius: 3px;
+}
+.contact-page .contact-panel :is(input, select, textarea, .button) {
+  border-radius: 3px;
+}
+.contact-page #submit-inquiry {
+  color: #fff;
+  background: var(--navy-mid);
+}
+.contact-page #submit-inquiry:hover {
+  background: #223c57;
+}
+.contact-faq {
+  grid-column: 1 / -1;
+}
+.contact-faq .faq {
+  margin-top: 15px;
+}
+@media (max-width: 700px) {
+  .contact-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contact-panel :is(input, select, textarea) {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 360px) {
+  .contact-break {
+    display: none;
+  }
+}
