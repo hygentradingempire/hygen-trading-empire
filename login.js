@@ -1,8 +1,7 @@
 (() => {
   // Set the project URL and publishable (sb_publishable_) key when activating.
   // In Supabase, allow the deployed login.html URL as an auth redirect.
-  const projectUrl = '';
-  const publishableKey = '';
+  const { projectUrl = '', publishableKey = '' } = window.hygenAuth ?? {};
   if (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(projectUrl)
       || !/^sb_publishable_[A-Za-z0-9_-]+$/.test(publishableKey)) return;
 
@@ -18,8 +17,8 @@
     form.hidden = signedIn;
     logout.hidden = !signedIn;
     status.textContent = signedIn
-      ? 'You are signed in. Your private dashboard is not open yet.'
-      : 'Enter your email to sign in or create an account. Open the email link on this device in the same browser.';
+      ? 'You are signed in. Opening your investor dashboard…'
+      : 'Enter the email Hygen invited. Open the sign-in link on this device in the same browser.';
   };
   const unavailable = () => {
     form.hidden = true;
@@ -32,9 +31,10 @@
       const client = window.supabase.createClient(projectUrl, publishableKey, { auth: { flowType: 'pkce' } });
       const { data, error } = await client.auth.getUser();
       setSignedIn(!error && Boolean(data?.user));
+      if (!error && data?.user) { location.replace(new URL('investor-account.html', location.href)); return; }
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
-        const shouldCreateUser = event.submitter?.value === 'register';
+        const shouldCreateUser = false;
         for (const button of buttons) button.disabled = true;
         status.textContent = 'Requesting an email link…';
         try {
