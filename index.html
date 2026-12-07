@@ -9,6 +9,8 @@
 <title>Hygen Trading Empire | Trading Academy, Mentorship &amp; Managed Accounts</title>
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
 <link rel="stylesheet" href="styles.css?v=pages-20261203">
+<link rel="stylesheet" href="client.css?v=20261207">
+<script src="markets.js?v=20261207" defer></script>
 <script src="site.js?v=live-chat-20261203c" defer></script>
 </head>
 <body data-home>
@@ -39,20 +41,28 @@
       <p class="lede">Learn to read charts, define your risk, and make informed trading decisions. Join our academy online or in person, or work with a mentor.</p>
       <div class="actions"><a class="button primary" href="academy.html">Explore the academy <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a class="button outline" href="investors.html">For investors <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a></div>
     </div>
-    <div class="market-board" aria-hidden="true">
-      <div class="board-header"><span><i></i> THE HYGEN METHOD</span><span>01 / THE SETUP</span></div>
-      <svg viewBox="0 0 450 208" class="board-chart">
-        <defs><pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#a7bbd5" stroke-opacity=".19"/></pattern></defs>
-        <path d="M0 0h450v208H0z" fill="url(#grid)"/>
-        <path d="M0 84h450M0 152h450" stroke="#f4ca59" stroke-opacity=".45" stroke-dasharray="5 7"/>
-        <g stroke="#a9bbd0" fill="#344c65"><path d="M46 122v46m68-75v56m68-58v50m68-88v53m68-44v68m68-91v55"/><path d="M41 136h10v20H41zm68-31h10v26h-10zm68 1h10v21h-10zm68-43h10v25h-10zm68 18h10v30h-10zm68-17h10v20h-10z"/></g>
-        <g stroke="#f4ca59" fill="#f4ca59"><path d="M80 103v55m68-77v55m68-68v55m68-64v61m68-70v58m68-82v56"/><path d="M75 117h10v24H75zm68-23h10v24h-10zm68-12h10v27h-10zm68-6h10v26h-10zm68-15h10v28h-10zm68-23h10v24h-10z"/></g>
-        <path d="M15 164l45-11 42-15 44-2 42-7 44-17 43-10 44 5 42-19 43-7 30-13" fill="none" stroke="#f4ca59" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <div class="board-footer"><span>Read the chart</span><span>Set your risk</span><span>Plan the exit</span></div>
-    </div>
+    <section class="market-board quotes" id="market-prices" aria-labelledby="quotes-title">
+      <p class="eyebrow"><span></span> Market watch</p>
+      <h2 id="quotes-title">Market prices</h2>
+      <div class="quote-grid">
+        <section aria-labelledby="world-title"><h3 id="world-title">Global markets</h3>
+          <dl class="quote-list">
+            <div data-quote="frxXAUUSD" data-decimals="2"><dt>Gold · XAU/USD</dt><dd><strong>—</strong><small>Connecting…</small></dd></div>
+            <div data-quote="frxEURUSD" data-decimals="5"><dt>EUR/USD</dt><dd><strong>—</strong><small>Connecting…</small></dd></div>
+          </dl>
+        </section>
+        <section aria-labelledby="synthetics-title"><h3 id="synthetics-title">Deriv synthetic indices</h3>
+          <dl class="quote-list">
+            <div data-quote="stpRNG" data-decimals="1"><dt>Step Index 100</dt><dd><strong>—</strong><small>Connecting…</small></dd></div>
+            <div data-quote="R_25" data-decimals="3"><dt>Volatility 25 Index</dt><dd><strong>—</strong><small>Connecting…</small></dd></div>
+          </dl>
+        </section>
+      </div>
+      <p class="quote-note">Quotes from Deriv. Times are UTC. Synthetic indices are separate from global markets.</p>
+      <noscript><p class="quote-note">Enable JavaScript to load market prices.</p></noscript>
+    </section>
   </div>
-  <div class="wrap hero-strip"><span><i></i> Online classes</span><span><i></i> In-person classes</span><span><i></i> Trading mentorship</span></div>
+  <div class="wrap hero-strip"><span><i></i> Online classes</span><span><i></i> In-person classes</span><span><i></i> Trading mentorship</span><a href="client-preview.html">Client dashboard preview <span aria-hidden="true">↗</span></a></div>
 </section>
 <section class="section programs" aria-labelledby="routes-title">
   <div class="wrap">
