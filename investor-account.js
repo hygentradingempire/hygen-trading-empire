@@ -7,8 +7,22 @@
   const signIn = document.querySelector('#account-login');
   const preview = document.querySelector('#account-preview');
   const records = document.querySelector('#account-records');
-  addEventListener("pagehide", () => records.replaceChildren());
-  addEventListener("pageshow", (event) => { if (event.persisted) location.reload(); });
+  const linkForm = document.querySelector('#link-account');
+  const linkList = document.querySelector('#link-list');
+  const linkHistory = document.querySelector('#link-history');
+  const linkStatus = document.querySelector('#link-status');
+  let signingOut = false;
+  const clearPrivateView = () => {
+    signingOut = true;
+    records.replaceChildren();
+    linkForm.hidden = true;
+    linkForm.reset();
+    linkHistory.hidden = true;
+    linkList.replaceChildren();
+    linkStatus.textContent = '';
+  };
+  addEventListener('pagehide', clearPrivateView);
+  addEventListener('pageshow', (event) => { if (event.persisted) location.reload(); });
   const item = (tag, text) => Object.assign(document.createElement(tag), { textContent: text ?? '' });
   const sdk = document.createElement('script');
   sdk.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.js';
@@ -59,6 +73,51 @@
     records.append(box);
   }
 
+  function setupLinkForm(client) {
+    const submit = linkForm.querySelector('button');
+    const state = { pending: 'Pending review', linked: 'Linked', declined: 'Declined' };
+    async function refreshRequests() {
+      const { data, error } = await client.from('investor_link_requests')
+        .select('platform,broker_name,status').order('requested_at', { ascending: false }).limit(10);
+      if (signingOut) return;
+      if (error) throw error;
+      linkList.replaceChildren(...data.map(row => item('li',
+        row.platform + ' · ' + row.broker_name + ' · ' + (state[row.status] ?? 'Unknown status')
+      )));
+      linkHistory.hidden = !data.length;
+    }
+    linkForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (signingOut || submit.disabled) return;
+      const request = Object.fromEntries([...new FormData(linkForm)].map(([key, value]) => [key, value.trim()]));
+      if (request.broker_name.length < 2 || request.server_name.length < 2) {
+        linkStatus.textContent = 'Enter your broker and server name.';
+        return;
+      }
+      submit.disabled = true;
+      linkStatus.textContent = 'Sending your request…';
+      try {
+        const { error } = await client.from('investor_link_requests').insert(request);
+        if (signingOut) return;
+        if (error?.code === '23505') {
+          linkStatus.textContent = 'A request already exists for that account.';
+          return;
+        }
+        if (error) throw error;
+        linkForm.reset();
+        linkStatus.textContent = 'Request sent. Hygen will verify the account before linking it.';
+        refreshRequests().catch(() => {});
+      } catch {
+        if (!signingOut) linkStatus.textContent = 'Could not send the request. Please try again.';
+      } finally {
+        submit.disabled = false;
+      }
+    });
+    linkForm.hidden = false;
+    linkStatus.textContent = 'Enter the details shown in your MetaTrader app.';
+    refreshRequests().catch(() => {});
+  }
+
   try {
     await new Promise((resolve, reject) => {
       sdk.onload = resolve;
@@ -69,20 +128,22 @@
     const user = await client.auth.getUser();
     if (user.error || !user.data?.user) {
       status.textContent = 'Sign in with your invited email to see your account.';
+      linkStatus.textContent = 'Sign in to request an account link.';
       return;
     }
     signIn.hidden = true;
     preview.hidden = true;
     out.hidden = false;
+    setupLinkForm(client);
     out.addEventListener('click', async () => {
       out.disabled = true;
-      records.replaceChildren();
+      clearPrivateView();
       try {
         const { error } = await client.auth.signOut({scope:'local'});
         if (error) throw error;
         location.replace(new URL('login.html', location.href));
       } catch {
-        status.textContent = 'Could not sign out. Please try again.';
+        status.textContent = 'Could not sign out. Please try again, or reload the page to resume.';
         out.disabled = false;
       }
     });
@@ -97,7 +158,7 @@
     }
     const history = await Promise.all(data.map(account => client.from('investor_withdrawals')
       .select('recorded_at,amount,status').eq('account_id',account.id).order('recorded_at',{ascending:false}).limit(20)));
-    if (out.disabled) return;
+    if (signingOut) return;
     for (const [index, account] of data.entries()) displayAccount(account, history[index].data ?? [], Boolean(history[index].error));
     status.textContent = 'When you want to withdraw funds, use your broker’s secure withdrawal process.';
   } catch {

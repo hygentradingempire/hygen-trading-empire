@@ -8,9 +8,9 @@
 <title>My Investor Account | Hygen Trading Empire</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css?v=pages-20261203">
-<link rel="stylesheet" href="client.css?v=20261207">
+<link rel="stylesheet" href="client.css?v=20261207c">
 <script src="auth-config.js?v=20261207b" defer></script>
-<script src="investor-account.js?v=20261207b" defer></script>
+<script src="investor-account.js?v=20261207c" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,6 +31,22 @@
       <a class="button secondary" id="account-preview" href="client-preview.html#investor">View sample dashboard</a>
       <button class="button secondary" type="button" id="account-logout" hidden>Sign out</button>
     </div>
+    <section class="preview-view" aria-labelledby="link-title">
+      <h2 id="link-title">Link an MT4 or MT5 account</h2>
+      <p id="link-help">Hygen reviews your broker, server and account number before linking the account. This form does not ask for a password or grant trading access.</p>
+      <p id="link-status" role="status">Account-link requests will open once private sign-in is connected.</p>
+      <form id="link-account" class="link-account" method="post" aria-describedby="link-help" hidden>
+        <div><label for="link-platform">Platform</label><select id="link-platform" name="platform" required><option value="">Choose a platform</option><option>MT4</option><option>MT5</option></select></div>
+        <div><label for="link-broker">Broker name</label><input id="link-broker" name="broker_name" type="text" minlength="2" maxlength="80" required></div>
+        <div><label for="link-server">Server name</label><input id="link-server" name="server_name" type="text" minlength="2" maxlength="120" required></div>
+        <div><label for="link-number">Trading account number</label><input id="link-number" name="account_number" type="text" inputmode="numeric" pattern="[0-9]{1,20}" maxlength="20" required></div>
+        <button class="button primary" type="submit">Request account link</button>
+      </form>
+      <div id="link-history" hidden>
+        <h3>Recent link requests</h3>
+        <ul id="link-list"></ul>
+      </div>
+    </section>
     <div id="account-records"></div>
   </div></div>
 </main>

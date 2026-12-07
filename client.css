@@ -24,3 +24,9 @@
 .preview-history :is(th,td) {text-align:left;border-bottom:1px solid var(--line);padding:8px 5px}
 .preview-view button:disabled {background:#e5e3dd;color:#454945;cursor:default}
 @media(max-width:390px) {.preview-stats {grid-template-columns:1fr}}
+
+.link-account {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
+.link-account label {display:block;font-weight:750;margin-bottom:5px}
+.link-account :is(input,select) {display:block;width:100%;min-height:46px;padding:8px 10px;border:1px solid #a5acb6;border-radius:4px;background:white;color:var(--ink);font-size:1rem}
+.link-account button {justify-self:start;grid-column:1/-1}
+@media(max-width:560px){.link-account{grid-template-columns:minmax(0,1fr)}}
