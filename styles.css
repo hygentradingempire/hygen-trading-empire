@@ -69,3 +69,81 @@
 @media (prefers-reduced-motion:reduce){.route-card:hover{transform:none}}
 .video-actions{margin-top:19px}
 #promo-status:not(:empty){margin-top:12px;color:var(--muted);font-size:.9rem}
+
+/* White page surfaces, with navy text and gold accents. */
+.header,
+.footer,
+.hero,
+.home-hero,
+.page-banner,
+.investor,
+.programs,
+.next,
+main.login-page,
+main .contact-page,
+.contact-page .contact-intro,
+.preview-main {
+  background: var(--white);
+  color: var(--ink);
+}
+.header { border-bottom-color: var(--line); }
+.footer { border-top: 1px solid var(--line); color: var(--muted); }
+.footer .brand { color: var(--navy); }
+.brand svg { color: var(--gold-text); }
+.nav-shell nav { color: var(--navy); }
+.nav-shell nav a:hover,
+.footer nav a:hover,
+.nav-shell nav a[aria-current="page"] { color: var(--gold-text); }
+.header :focus-visible,
+.hero :focus-visible,
+.investor :focus-visible,
+.footer :focus-visible { outline-color: var(--gold-text); }
+:is(.header, .hero, .page-banner, .investor) .outline,
+.header .nav-button,
+.header .nav-shell .menu-toggle {
+  background: var(--white);
+  border-color: #9ca8b4;
+  color: var(--navy);
+}
+:is(.header, .hero, .page-banner, .investor) .outline:hover,
+.header .nav-shell .nav-button:hover,
+.header .nav-shell .menu-toggle:hover {
+  background: #fff7df;
+  border-color: var(--gold-text);
+  color: var(--navy);
+}
+.enhanced .header .nav-shell nav[data-open],
+.footer-bottom,
+.hero-location,
+.hero-strip,
+.hero-strip span+span { border-color: var(--line); }
+.hero::before { display: none; }
+.hero .eyebrow,
+.hero h1 em,
+.investor .eyebrow,
+.page-banner .eyebrow,
+.risk-note strong,
+.contact-page .contact-kicker,
+.hero .hero-strip a,
+.hero .market-board h3 { color: var(--gold-text); }
+.lede,
+.hero-location,
+.hero-strip,
+.managed-summary,
+.risk-panel p,
+.contact-page .contact-intro .wrap > :last-child,
+.hero .quote-list small,
+.hero .quote-note { color: var(--muted); }
+.market-board,
+.risk-panel {
+  background: var(--white);
+  border: 1px solid #e8e4db;
+}
+.market-board { box-shadow: 0 14px 36px #09172910; }
+.risk-panel h3,
+.hero .quote-list dt,
+.hero .quote-list strong { color: var(--navy); }
+.risk-panel .risk-note,
+.hero .quote-list > div { border-color: var(--line); }
+.risk-panel .tile { color: var(--gold-text); background: #f9f0d7; }
+.hero-portrait figcaption { color: var(--white); }
