@@ -54,7 +54,7 @@
     const loadVideo = find("load-promo");
     const download = find("download-promo");
     const message = find("promo-status");
-    const partCount = 72;
+    const partCount = 64;
     loadVideo.hidden = false;
     loadVideo.addEventListener("click", async () => {
       loadVideo.disabled = true;
@@ -64,7 +64,7 @@
         for (let first = 0; first < partCount; first += 12) {
           const batch = await Promise.all(Array.from({ length: Math.min(12, partCount - first) }, async (_, offset) => {
             const part = String(first + offset).padStart(2, "0");
-            const response = await fetch("assets/promo/part-" + part + ".bin");
+            const response = await fetch("assets/promo/part-" + part + ".bin?v=hygen-no-fx");
             if (!response.ok) throw new Error("Video unavailable");
             return response.arrayBuffer();
           }));
